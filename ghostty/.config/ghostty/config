@@ -1,6 +1,7 @@
 # config-file = ghostty-theme
 # config-file = solarized_osaka_dark
-theme = "Solarized Dark Patched"
+# theme = "Solarized Dark Patched"
+theme = "Solarized Dark Higher Contrast"
 # theme = "tokyonight"
 # theme = "catppuccin-mocha"
 
@@ -98,13 +99,14 @@ quick-terminal-screen = mouse
 quick-terminal-animation-duration = 0.1
 quick-terminal-autohide = false
 
-background-opacity = 0.7
+background-opacity = 0.9
 # macos-glass-clear
 # macos-glass-regular
 # background-blur = macos-glass-regular
 background-blur = macos-glass-clear
 # background-blur = 13
 
+shell-integration = none
 
 window-height = 54
 window-width = 164 
@@ -121,7 +123,7 @@ mouse-scroll-multiplier = 2
 mouse-hide-while-typing = true
 resize-overlay = never
 
-unfocused-split-opacity = 0.6
+unfocused-split-opacity = 0.2
 # unfocused-split-fill = #ee7800
 split-divider-color = #ffa500
 

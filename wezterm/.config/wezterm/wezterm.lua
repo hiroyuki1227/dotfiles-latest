@@ -18,18 +18,19 @@ config.macos_forward_to_ime_modifier_mask = "SHIFT|CTRL"
 
 --
 -- font
-config.font_size = 15.0
+config.font_size = 13.0
 -- config.font = wezterm.font("HackGen Console NF")
 -- Appearance
 config.font = wezterm.font_with_fallback({
 	{
 		family = "SF Mono",
-		-- weight = "Regular",
-		weight = "Bold",
+		weight = "Regular",
+		-- weight = "Bold",
 	},
 	{
 		family = "UDEV Gothic NF",
-		weight = "Bold",
+		weight = "Regular",
+		-- weight = "Bold",
 	},
 	{
 		family = "Symbols Nerd Font Mono",
@@ -38,10 +39,10 @@ config.font = wezterm.font_with_fallback({
 
 config.use_ime = true -- IME有効化
 config.window_padding = {
-	left = 2,
-	right = 2,
+	left = 10,
+	right = 10,
 	top = 15,
-	bottom = 0,
+	bottom = 5,
 }
 -- 背景透過
 -- config.window_background_opacity = 0.5

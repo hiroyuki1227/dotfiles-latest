@@ -1,11 +1,18 @@
 
 # history setup
 HISTFILE=$HOME/.zhistory
-SAVEHIST=1000
-HISTSIZE=999
-setopt share_history 
-setopt hist_expire_dups_first
+SAVEHIST=1000000
+HISTSIZE=1000000
+FUNCNEST=1000
+# option
+setopt append_history
+setopt share_history
 setopt hist_ignore_dups
+setopt hist_expire_dups_first
+setopt hist_find_no_dups
+setopt hist_reduce_blanks
+setopt no_beep
+setopt inc_append_history
 setopt hist_verify
 
 # completion using arrow keys (based on history)

@@ -1,99 +1,199 @@
--- local discipline = require("craftzdog.discipline")
+-- Keymaps are automatically loaded on the VeryLazy event
+-- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
+-- Add any additional keymaps here
 
--- discipline.cowboy()
+local keymap = vim.keymap.set
+local keydel = vim.keymap.del
 
-local keymap = vim.keymap
 local opts = { noremap = true, silent = true }
+local util = require("lazyvim.util")
 
--- Do things without affecting the registers
-keymap.set("n", "x", '"_x')
-keymap.set("n", "<Leader>p", '"0p')
-keymap.set("n", "<Leader>P", '"0P')
-keymap.set("v", "<Leader>p", '"0p')
-keymap.set("n", "<Leader>c", '"_c')
-keymap.set("n", "<Leader>C", '"_C')
-keymap.set("v", "<Leader>c", '"_c')
-keymap.set("v", "<Leader>C", '"_C')
-keymap.set("n", "<Leader>d", '"_d')
-keymap.set("n", "<Leader>D", '"_D')
-keymap.set("v", "<Leader>d", '"_d')
-keymap.set("v", "<Leader>D", '"_D')
+-- p/P: 無名レジスタからペースト（d/c で削除したものを貼り付け可能）
+-- クリップボードからペーストしたい場合は "+p を使う
+-- y はクリップボードにも入る（autocmds.lua の TextYankPost で制御）
 
--- Increment/decrement
-keymap.set("n", "+", "<C-a>")
-keymap.set("n", "-", "<C-x>")
+-- emacs like keybind
+keymap("i", "<C-a>", "<Home>", opts)
+keymap("i", "<C-e>", "<End>", opts)
 
--- Delete a word backwards
-keymap.set("n", "dw", 'vb"_d')
+-- Control + I と Tab をデフォルトの状態に戻す
+vim.api.nvim_set_keymap("n", "<C-i>", "<C-i>", { noremap = true })
+vim.api.nvim_set_keymap("i", "<C-i>", "<C-i>", { noremap = true })
 
--- Select all
-keymap.set("n", "<C-a>", "gg<S-v>G")
+-- Increment / Decrement
+keymap("n", "+", "<C-a>", opts)
+keymap("n", "-", "<C-x>", opts)
 
--- Save with root permission (not working for now)
---vim.api.nvim_create_user_command('W', 'w !sudo tee > /dev/null %', {})
+-- Tab
+keymap("n", "<tab>", ":tabnext<Return>", opts)
+keymap("n", "<s-tab>", ":tabprev<Return>", opts)
 
--- Disable continuations
-keymap.set("n", "<Leader>o", "o<Esc>^Da", opts)
-keymap.set("n", "<Leader>O", "O<Esc>^Da", opts)
-
--- Jumplist
-keymap.set("n", "<C-m>", "<C-i>", opts)
-
--- New tab
-keymap.set("n", "te", ":tabedit")
-keymap.set("n", "<tab>", ":tabnext<Return>", opts)
-keymap.set("n", "<s-tab>", ":tabprev<Return>", opts)
 -- Split window
-keymap.set("n", "ss", ":split<Return>", opts)
-keymap.set("n", "sv", ":vsplit<Return>", opts)
+keymap("n", "ss", ":split<Return>", opts)
+keymap("n", "sv", ":vsplit<Return>", opts)
 -- Move window
-keymap.set("n", "sh", "<C-w>h")
-keymap.set("n", "sk", "<C-w>k")
-keymap.set("n", "sj", "<C-w>j")
-keymap.set("n", "sl", "<C-w>l")
-
+keymap("n", "sh", "<C-w>h")
+keymap("n", "sk", "<C-w>k")
+keymap("n", "sj", "<C-w>j")
+keymap("n", "sl", "<C-w>l")
 -- Resize window
-keymap.set("n", "<C-w><left>", "<C-w><")
-keymap.set("n", "<C-w><right>", "<C-w>>")
-keymap.set("n", "<C-w><up>", "<C-w>+")
-keymap.set("n", "<C-w><down>", "<C-w>-")
+keymap("n", "<C-w><left>", "<C-w><")
+keymap("n", "<C-w><right>", "<C-w>>")
+keymap("n", "<C-w><up>", "<C-w>+")
+keymap("n", "<C-w><down>", "<C-w>-")
 
 -- Diagnostics
--- keymap.set("n", "<C-j>", function()
--- 	vim.diagnostic.goto_next()
--- end, opts)
+keymap("n", "<C-j>", function()
+  vim.diagnostic.goto_next()
+end, opts)
 
-keymap.set("n", "<leader>r", function()
-  require("craftzdog.hsl").replaceHexWithHSL()
-end)
+-- lazydocker
+if vim.fn.executable("lazydocker") == 1 then
+  vim.keymap.set("n", "<leader>d", function()
+    util.terminal("lazydocker", { esc_esc = false, ctrl_hjkl = false, border = "rounded" })
+  end, { desc = "LazyDocker" })
+end
 
-keymap.set("n", "<leader>i", function()
-  require("craftzdog.lsp").toggleInlayHints()
-end)
+-- terminal
+keymap("n", "<c-/>", function()
+  Snacks.terminal()
+end, { desc = "Terminal (Root Dir)" })
+keymap("n", "<c-_>", function()
+  Snacks.terminal(nil, { cwd = LazyVim.root() })
+end, { desc = "Terminal (cwd)" })
 
-vim.api.nvim_create_user_command("ToggleAutoformat", function()
-  require("craftzdog.lsp").toggleAutoformat()
-end, {})
+-- disable default keymappings
+keydel("n", "<leader>ft", { desc = "Terminal (cwd)" })
+keydel("n", "<leader>fT", { desc = "Terminal (root)" })
 
-vim.diagnostic.config({
-  signs = {
-    text = {
-      [vim.diagnostic.severity.HINT] = "",
-      [vim.diagnostic.severity.INFO] = "",
-      [vim.diagnostic.severity.WARN] = "",
-      [vim.diagnostic.severity.ERROR] = "",
-    },
-  },
-  virtual_text = false,
-  underline = true,
-  update_in_insert = false,
-  severity_sort = true,
-  float = {
-    focusable = false,
-    style = "minimal",
-    border = "rounded",
-    -- source = "always",
-    header = "",
-    prefix = "",
-  },
-})
+-- Notification History: <leader>n -> <leader>nn
+keydel("n", "<leader>n")
+keymap("n", "<leader>nn", function()
+  Snacks.notifier.show_history()
+end, { desc = "Notification History" })
+
+-- Get git root from current buffer
+local function get_git_root()
+  local buf_dir = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":h")
+  -- vim.fn.systemlist の代わりに vim.system + タイムアウトでハング防止
+  local result = vim.system(
+    { "git", "-C", buf_dir, "rev-parse", "--show-toplevel" },
+    { text = true, timeout = 3000 }
+  ):wait()
+  return (result.code == 0 and vim.trim(result.stdout)) or LazyVim.root.get({ buf = 0 })
+end
+
+-- Swap LazyGit keymaps (gg: cwd, gG: root)
+keymap("n", "<leader>gg", function()
+  Snacks.lazygit({ cwd = vim.fn.getcwd() })
+end, { desc = "LazyGit (cwd)" })
+keymap("n", "<leader>gG", function()
+  Snacks.lazygit({ cwd = get_git_root() })
+end, { desc = "LazyGit (Root Dir)" })
+
+-- Find Files from project root
+keymap("n", "<leader><leader>", function()
+  local cwd = get_git_root()
+  local hidden = cwd:match("dotfiles$") ~= nil
+  Snacks.picker.files({ cwd = cwd, hidden = hidden })
+end, { desc = "Find Files (Root Dir)" })
+
+-- Grep from project root
+keymap("n", "<leader>/", function()
+  local cwd = get_git_root()
+  local hidden = cwd:match("dotfiles$") ~= nil
+  Snacks.picker.grep({ cwd = cwd, hidden = hidden })
+end, { desc = "Grep (Root Dir)" })
+
+-- browse under cursor
+keymap("n", "gh", function()
+  local cfile = vim.fn.expand("<cfile>")
+  if cfile:match("^https?://") then
+    vim.system({ "open", cfile }) -- for macOS（os.executeのブロッキング回避）
+  else
+    vim.cmd("normal! gF!")
+  end
+end, { desc = "link open" })
+
+-- gx: open URL or AWS ARN in browser
+keymap("n", "gx", function()
+  local cword = vim.fn.expand("<cWORD>")
+  local cfile = vim.fn.expand("<cfile>")
+  local arn = cword:match("[\"`']?(arn:aws[a-z%-]*:[^\"`'%s]+)[\"`']?")
+  if arn then
+    vim.ui.open("https://console.aws.amazon.com/go/view?arn=" .. arn)
+  else
+    vim.ui.open(cfile)
+  end
+end, { desc = "Open URL or AWS ARN" })
+
+-- browse github repogitory
+keymap("n", "<leader>gR", function()
+  local github_repogitory_name = vim.fn.expand("<cfile>")
+  if github_repogitory_name:match(".+/[^/]+") then
+    vim.system({ "open", "https://github.com/" .. github_repogitory_name }) -- for macOS（os.executeのブロッキング回避）
+  else
+    vim.cmd("normal!, gF!")
+  end
+end, { desc = "GitHub repogitory" })
+
+-- substitution word under cursor
+keymap("n", "#", function()
+  local current_word = vim.fn.expand("<cword>")
+  vim.api.nvim_feedkeys(":%s/" .. current_word .. "//g", "n", false)
+  -- :%s/word/CURSOR/g
+  local ll = vim.api.nvim_replace_termcodes("<Left><Left>", true, true, true)
+  vim.api.nvim_feedkeys(ll, "n", false)
+  vim.opt.hlsearch = true
+end, { desc = "substitusion word under cursor" })
+
+-- say command
+keymap("n", "<leader>say", function()
+  local current_word = vim.fn.expand("<cword>")
+  vim.api.nvim_feedkeys(":!say -v Ava " .. current_word .. "\n", "n", false)
+end, { desc = "say command" })
+
+-- Codex stash: バッファ内容を保存してクリア（Codex Ctrl+G 連携）
+vim.keymap.set("n", "<leader>S", function()
+  local lines = vim.api.nvim_buf_get_lines(0, 0, -1, false)
+  local content = table.concat(lines, "\n")
+  local stash_file = vim.fn.expand("~/.local/share/codex_stash.txt")
+  local f = io.open(stash_file, "w")
+  if f then
+    f:write(content)
+    f:close()
+    vim.api.nvim_buf_set_lines(0, 0, -1, false, {})
+    vim.notify("Stashed to " .. stash_file, vim.log.levels.INFO)
+  end
+end, { desc = "Stash buffer to codex_stash.txt and clear" })
+
+-- zz -> z -> z cycle: center -> top -> bottom -> center ...
+-- ref: https://zenn.dev/vim_jp/articles/67ec77641af3f2
+local zz_state = { pos = 0, last_time = 0 }
+
+keymap("n", "zz", function()
+  zz_state.pos = 1
+  zz_state.last_time = vim.loop.now()
+  vim.cmd("normal! zz")
+end, { desc = "Scroll center (then z to cycle)" })
+
+keymap("n", "z", function()
+  local now = vim.loop.now()
+  -- 1秒以内かつzzの後なら次の位置へ
+  if zz_state.pos > 0 and (now - zz_state.last_time) < 1000 then
+    zz_state.last_time = now
+    zz_state.pos = (zz_state.pos % 3) + 1
+    if zz_state.pos == 1 then
+      vim.cmd("normal! zz")
+    elseif zz_state.pos == 2 then
+      vim.cmd("normal! zt")
+    else
+      vim.cmd("normal! zb")
+    end
+  else
+    -- 通常のz（次のキーを待つ）
+    zz_state.pos = 0
+    local char = vim.fn.getcharstr()
+    vim.cmd("normal! z" .. char)
+  end
+end, { desc = "Cycle scroll after zz / normal z commands" })

@@ -51,10 +51,8 @@ if command -v nvim &> /dev/null; then
     neovim
     neovim/mozumasu
     neovim/craftzdog
-    neovim/CodeOps
-    neovim/AstroNvim
-    neovim/nvchad
-    neovim/LazyVim
+    neovim/joeson
+    neovim/smnatala
     neovim/neobean 
   )
 
@@ -98,3 +96,4 @@ export NVM_DIR="$HOME/.nvm"
 
 # Added by Antigravity CLI installer
 export PATH="/Users/hrsuda/.local/bin:$PATH"
+if [[ -r "$HOME/.local/share/deja/init.zsh" ]]; then source "$HOME/.local/share/deja/init.zsh"; else eval "$(deja init zsh)"; fi

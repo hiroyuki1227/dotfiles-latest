@@ -26,7 +26,14 @@ zinit load zdharma-continuum/history-search-multi-word
 
 # Plugin: zsh-autosuggestions
 # Suggests commands as you type based on your history and completions, improving efficiency.
-zinit light zsh-users/zsh-autosuggestions
+# zinit light zsh-users/zsh-autosuggestions
+zinit ice wait"0" lucid depth=1 pick"deja.plugin.zsh"
+zinit light Giammarco-Ferranti/deja
+export DEJA_ACCEPT_KEY=^L
+export DEJA_CYCLE_KEY=^N
+export DEJA_CYCLE_FUZZY_KEY=
+export DEJA_CYCLE_FUZZY_BACK_KEY=
+export DEJA_TOGGLE_EMPTY_KEY=
 
 # Plugin: fast-syntax-highlighting
 # Provides fast syntax highlighting for your Zsh command line, making it easier to spot errors.
@@ -64,3 +71,6 @@ zinit light Aloxaf/fzf-tab
 # Plugin: alias-tips
 # Shows tips for using defined aliases when you type commands, helping you learn and use your aliases.
 zinit light djui/alias-tips
+
+
+

@@ -41,7 +41,7 @@ default-root-container-orientation = 'auto'
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 on-focus-changed = [
   'move-mouse window-lazy-center',
-  'exec-and-forget sketchybar --trigger update_windws'
+  # 'exec-and-forget sketchybar --trigger update_windws'
 ]
 
 # You can effectively turn off macOS "Hide application" (cmd-h) feature by toggling this flag
@@ -158,7 +158,8 @@ PATH = '/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
     alt-minus = 'resize smart -50'
     alt-equal = 'resize smart +50'
     alt-0 = 'balance-sizes'           # ウインドウサイズを均等にする
-    alt-f = 'fullscreen'              # フルスクリーン
+    alt-f = 'fullscreen on --no-outer-gaps'              # フルスクリーン
+    alt-shift-f = 'fullscreen off'              # フルスクリーン
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
     alt-1 = 'workspace 1'
@@ -234,7 +235,7 @@ PATH = '/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
     # See: https://nikitabobko.github.io/AeroSpace/commands#mode
     alt-shift-semicolon = [
       'mode service',
-      'exec-and-forget sketchybar --trigger send_message MESSAGE="RESIZE MODE" HOLD="true"'
+      # 'exec-and-forget sketchybar --trigger send_message MESSAGE="RESIZE MODE" HOLD="true"'
     ]
 
 #
@@ -243,14 +244,14 @@ PATH = '/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
 [mode.service.binding]
     esc = [
       'reload-config',
-      'exec-and-forget sketchybar --trigger hide_message',
-      'exec-and-forget sketchybar --reload',
+      # 'exec-and-forget sketchybar --trigger hide_message',
+      # 'exec-and-forget sketchybar --reload',
       'mode main'
     ]
     r = ['flatten-workspace-tree', 'mode main'] # reset layout
     f = [
         'layout floating tiling',
-        'exec-and-forget sketchybar --trigger send_message MESSAGE="RESIZE MODE" HOLD="true"',
+        # 'exec-and-forget sketchybar --trigger send_message MESSAGE="RESIZE MODE" HOLD="true"',
         'mode main'
     ] # Toggle between floating and tiling layout
 
