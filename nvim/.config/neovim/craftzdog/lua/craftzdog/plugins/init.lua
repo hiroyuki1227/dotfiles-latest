@@ -12,6 +12,8 @@ vim.pack.add({
 	{ src = gh("b0o/incline.nvim") },
 	{ src = gh("esmuellert/codediff.nvim") },
 	{ src = gh("rachartier/tiny-cmdline.nvim") },
+	-- { src = gh("kevinhwang91/nvim-hlslens") },
+	-- { src = gh("m4xshen/smartcolumn.nvim") },
 	-- Editor
 	{ src = gh("stevearc/conform.nvim") },
 	{ src = gh("nvim-treesitter/nvim-treesitter") },
@@ -23,6 +25,9 @@ vim.pack.add({
 	{ src = gh("lewis6991/gitsigns.nvim") },
 	{ src = gh("linrongbin16/gitlinker.nvim") },
 	{ src = gh("brenoprata10/nvim-highlight-colors") },
+	{ src = gh("iamcco/markdown-preview.nvim") },
+	{ src = gh("MeanderingProgrammer/render-markdown.nvim") },
+	{ src = gh("HakonHarnes/img-clip.nvim") },
 	-- LSP
 	{ src = gh("neovim/nvim-lspconfig") },
 	{ src = gh("mason-org/mason.nvim") },
@@ -30,6 +35,8 @@ vim.pack.add({
 	-- Util
 	{ src = gh("stevearc/oil.nvim") },
 	{ src = gh("zbirenbaum/copilot.lua") },
+	-- { src = gh("monkoose/neocodeium.nvim") },
+	-- { src = gh("olimorris/codecompanion.nvim") },
 })
 
 if #vim.api.nvim_get_runtime_file("lua/craftzdog/plugins/local.lua", false) > 0 then

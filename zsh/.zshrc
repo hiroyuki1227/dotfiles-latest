@@ -85,7 +85,7 @@ function brew() {
   fi
 }
 # Added by LM Studio CLI (lms)
-export PATH="$PATH:/Users/hrsuda/.lmstudio/bin"
+# export PATH="$PATH:/Users/hrsuda/.lmstudio/bin"
 # End of LM Studio CLI section
 
 
