@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "linear",
   "title": "Linear",
-  "description": "Bring Linear to every corner of your Mac. Create, search, and modify your issues. Stay on top of your notifications in the menu bar.",
+  "description": "Create, search and update Linear issues, browse projects, cycles, documents and custom views, and see Linear notifications in the menu bar.",
   "icon": "linear-app-icon.png",
   "owner": "linear",
   "access": "public",
@@ -22,7 +22,8 @@
     "alexi.build",
     "samuelkraft",
     "ChrisPanTaken",
-    "nengqi"
+    "nengqi",
+    "sean_al-gattas"
   ],
   "pastContributors": [
     "mathieudutour",
@@ -209,6 +210,14 @@
       "preferences": [
         {
           "type": "checkbox",
+          "label": "Group notifications like Linear",
+          "name": "groupNotifications",
+          "description": "Show and count notification groups from your Linear inbox. Opening or marking a group as read applies to the whole group.",
+          "default": false,
+          "required": false
+        },
+        {
+          "type": "checkbox",
           "label": "Always Show",
           "name": "alwaysShow",
           "description": "Show the menu bar extra even when you don't have any unread notifications.",
@@ -333,9 +342,6 @@
             "uri": {
               "type": "string"
             },
-            "description": {
-              "type": "string"
-            },
             "icon": {
               "type": "string"
             }
@@ -343,7 +349,6 @@
           "required": [
             "title",
             "uri",
-            "description",
             "icon"
           ]
         }
@@ -363,6 +368,53 @@
           "query": {
             "type": "string",
             "description": "What the user typed in the Issues mention search, empty for recently updated issues."
+          }
+        },
+        "required": [
+          "query"
+        ]
+      },
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "uri": {
+              "type": "string"
+            },
+            "icon": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "description",
+            "uri",
+            "icon"
+          ]
+        }
+      },
+      "confirmation": false
+    },
+    {
+      "name": "search-project-mentions",
+      "title": "Projects",
+      "description": "Search Linear projects by name to mention in AI Chat. Shows your active projects first when the query is empty.",
+      "functionalities": [
+        "AI mention search"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "What the user typed in the Projects mention search, empty for your active projects."
           }
         },
         "required": [
@@ -5871,7 +5923,7 @@
   ],
   "dependencies": {
     "@linear/sdk": "^91.0.0",
-    "@raycast/api": "^2.10.0",
+    "@raycast/api": "^2.11.1",
     "@raycast/utils": "^2.2.3",
     "date-fns": "^4.1.0",
     "lodash": "^4.17.23",
@@ -5895,7 +5947,7 @@
     "dev": "ray develop",
     "fix-lint": "ray lint --fix",
     "lint": "ray lint",
-    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test tests/documentCreator.test.mts tests/favorites.test.mts tests/issueTemplates.test.mts tests/mentions.test.mts",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types --test tests/documentCreator.test.mts tests/favorites.test.mts tests/inboxNotifications.test.mts tests/issueTemplates.test.mts tests/mentions.test.mts",
     "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
     "publish": "npx @raycast/api@latest publish"
   },

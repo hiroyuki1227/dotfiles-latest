@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "google-chrome",
-  "description": "Search open tabs, bookmarks and history in Google Chrome.",
+  "description": "Search Google Chrome tabs, bookmarks and history across profiles, switch to open tabs, and open new, incognito or guest windows.",
   "author": {
     "name": "Codely"
   },

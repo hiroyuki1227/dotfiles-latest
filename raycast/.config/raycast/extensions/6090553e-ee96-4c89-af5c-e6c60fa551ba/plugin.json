@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "obsidian",
-  "description": "Control Obsidian with Raycast",
+  "description": "Search, open, create and edit Obsidian notes, append to your daily note, add tasks, open vaults and pin notes in the menu bar.",
   "author": {
     "name": "marcjulian"
   },

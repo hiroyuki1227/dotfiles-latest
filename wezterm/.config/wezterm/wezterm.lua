@@ -23,12 +23,14 @@ config.font_size = 13.0
 -- Appearance
 config.font = wezterm.font_with_fallback({
 	{
-		family = "SF Mono",
+		-- family = "SF Mono",
 		weight = "Regular",
+		family = "Kusunoki Mono",
 		-- weight = "Bold",
 	},
 	{
-		family = "UDEV Gothic NF",
+		-- family = "UDEV Gothic NF",
+		family = "Kusunoki Mono",
 		weight = "Regular",
 		-- weight = "Bold",
 	},

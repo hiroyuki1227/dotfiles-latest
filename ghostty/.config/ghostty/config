@@ -1,8 +1,10 @@
 # config-file = ghostty-theme
 # config-file = solarized_osaka_dark
 # theme = "Solarized Dark Patched"
-theme = "Solarized Dark Higher Contrast"
+theme = "Solarized Osaka Night"
+# theme = "Solarized Dark Higher Contrast"
 # theme = "tokyonight"
+# theme = "tokyonight night"
 # theme = "catppuccin-mocha"
 
 # Some shaders can be found in this repo, they're usually uploaded to discord
@@ -58,8 +60,9 @@ window-inherit-working-directory = true
 # font-family = "PlemolJP Console NF"
 # font-family = "CodeNewRoman Nerd Font Mono"
 # font-family = "SF Mono Square"
-font-family = "SF Mono"
-font-family = "UDEV Gothic NF"
+font-family = "Kusunoki Mono"
+# font-family = "SF Mono"
+# font-family = "UDEV Gothic NF"
 # font-family = "SF Mono"
 # font-family = "SpaceMono Nerd Font Mono"
 
@@ -99,11 +102,11 @@ quick-terminal-screen = mouse
 quick-terminal-animation-duration = 0.1
 quick-terminal-autohide = false
 
-background-opacity = 0.9
+background-opacity = 0.85
 # macos-glass-clear
 # macos-glass-regular
-# background-blur = macos-glass-regular
-background-blur = macos-glass-clear
+background-blur = macos-glass-regular
+# background-blur = macos-glass-clear
 # background-blur = 13
 
 shell-integration = none
