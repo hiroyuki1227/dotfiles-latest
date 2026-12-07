@@ -71,3 +71,8 @@ alias stream='mpv av://v4l2:/dev/video4 --fullscreen --demuxer-lavf-o=input_form
 alias brewup="brew update && brew upgrade && brew cleanup && brew autoremove"
 alias bcu="brew cu -a --cleanup"
 alias bcuall="brew upgrade --cask --greedy"
+
+
+# Python
+alias python="python3"
+alias pip="pip3"
