@@ -13,6 +13,7 @@ vim.opt.shiftwidth = 2 -- Indent width
 vim.opt.softtabstop = 2 -- Soft tab stop
 vim.opt.expandtab = true -- Use spaces instead of tabs
 vim.opt.smartindent = true -- Smart auto-indenting
+vim.opt.autoread = true -- Auto Read files when changed outside of vim
 
 -- Search settings
 vim.opt.ignorecase = true -- Case insensitive search
@@ -76,6 +77,8 @@ vim.opt.wildignore:append({ "*.o", "*.obj", "*.pyc", "*.class", "*.jar" })
 vim.opt.fillchars:append("diff:╱")
 
 -- For floating cmdline and messages
+-- 0.13: msg,msg.timeout msg.cmd.height は'messgaeopt'に移植
+vim.opt.messagesopt = "history:500,wait:0,timeout:5000,maxheight:50,progress:c"
 require("vim._core.ui2").enable({
 	enable = true,
 	msg = {
@@ -107,9 +110,8 @@ require("vim._core.ui2").enable({
 			wmsg = "msg",
 			typed_cmd = "cmd",
 		},
-		cmd = { height = 0.5 },
 		dialog = { height = 0.5 },
-		msg = { height = 0.3, timeout = 5000 },
+		msg = { height = 0.3 },
 		pager = { height = 0.5 },
 	},
 })

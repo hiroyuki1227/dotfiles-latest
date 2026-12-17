@@ -1,0 +1,166 @@
+/* =========================================================
+   markdown-preview.nvim 用 カスタムCSS テンプレート
+   配置例: ~/.config/nvim/markdown.css
+   ========================================================= */
+
+/* 全体ベース設定 */
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP",
+    sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.75 !important;
+  color: #e2e8f0 !important;
+  background-color: #0b1120 !important;
+  padding: 2em !important;
+}
+
+/* 見出し H1 〜 H6 */
+h1 {
+  font-size: 2.4em !important;
+  font-weight: 800 !important;
+  font-style: normal !important;
+  color: #60a5fa !important;
+  background-color: rgba(96, 165, 250, 0.1) !important;
+  padding: 0.2em 0.5em !important;
+  border-left: 6px solid #60a5fa !important;
+  border-radius: 4px !important;
+  margin-top: 1.4em !important;
+}
+
+h2 {
+  font-size: 1.9em !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  color: #34d399 !important;
+  background-color: rgba(52, 211, 153, 0.08) !important;
+  padding: 0.15em 0.45em !important;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.35) !important;
+  margin-top: 1.3em !important;
+}
+
+h3 {
+  font-size: 1.55em !important;
+  font-weight: 700 !important;
+  font-style: italic !important;
+  color: #fbbf24 !important;
+  margin-top: 1.1em !important;
+}
+
+h4 {
+  font-size: 1.25em !important;
+  font-weight: 600 !important;
+  font-style: normal !important;
+  color: #f472b6 !important;
+}
+
+h5 {
+  font-size: 1.1em !important;
+  font-weight: 600 !important;
+  font-style: italic !important;
+  color: #c084fc !important;
+}
+
+h6 {
+  font-size: 1em !important;
+  font-weight: 500 !important;
+  font-style: normal !important;
+  color: #94a3b8 !important;
+}
+
+/* 本文・太字・斜体 */
+p {
+  font-weight: 400 !important;
+  font-style: normal !important;
+  margin: 0.8em 0 !important;
+}
+
+strong {
+  font-weight: 800 !important;
+  color: #f8fafc !important;
+}
+
+em {
+  font-style: italic !important;
+  font-weight: 400 !important;
+  color: #cbd5e1 !important;
+}
+
+/* リンク */
+a {
+  color: #38bdf8 !important;
+  text-decoration: underline !important;
+}
+
+/* 引用（>） */
+blockquote {
+  margin: 1em 0 !important;
+  padding: 0.6em 1em !important;
+  border-left: 4px solid #38bdf8 !important;
+  background-color: rgba(56, 189, 248, 0.08) !important;
+  color: #cbd5e1 !important;
+  font-style: italic !important;
+}
+
+/* インラインコード（`code`）とコードブロック（```） */
+:not(pre) > code {
+  padding: 0.15em 0.4em !important;
+  border-radius: 4px !important;
+  background-color: rgba(148, 163, 184, 0.18) !important;
+  color: #f472b6 !important;
+  font-weight: 600 !important;
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+pre {
+  padding: 1em !important;
+  border-radius: 8px !important;
+  background-color: #0f172a !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  overflow-x: auto !important;
+}
+
+pre code {
+  background-color: transparent !important;
+  color: #e2e8f0 !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  padding: 0 !important;
+}
+
+/* リスト・水平線・テーブル */
+ul,
+ol {
+  padding-left: 1.6em !important;
+  margin: 0.6em 0 !important;
+}
+
+li {
+  margin-bottom: 0.35em !important;
+}
+
+hr {
+  border: none !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.35) !important;
+  margin: 1.5em 0 !important;
+}
+
+table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin: 1em 0 !important;
+}
+
+th,
+td {
+  border: 1px solid rgba(148, 163, 184, 0.25) !important;
+  padding: 0.5em 0.75em !important;
+  text-align: left !important;
+}
+
+th {
+  font-weight: 700 !important;
+  background-color: rgba(148, 163, 184, 0.12) !important;
+}

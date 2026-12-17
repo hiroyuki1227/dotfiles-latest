@@ -2,15 +2,30 @@ local icons = Craftzdog.icons
 local lualine_utils = require("craftzdog.utils.lualine")
 local lazygit_utils = require("craftzdog.utils.lazygit")
 
-require("solarized-osaka").setup({
-	style = "vivid",
-	transparent = true,
-	styles = {
-		sidebars = "transparent",
-		floats = "transparent",
-	},
+vim.pack.add({
+  "https://github.com/folke/tokyonight.nvim",
 })
-vim.cmd.colorscheme("solarized-osaka")
+
+require("tokyonight").setup({
+  style = "night",
+  transparent = true,
+  styles = {
+    sidebars = "transparent",
+    floats = "transparent",
+  },
+})
+
+vim.cmd.colorscheme("tokyonight")
+
+-- require("solarized-osaka").setup({
+-- 	style = "vivid",
+-- 	transparent = true,
+-- 	styles = {
+-- 		sidebars = "transparent",
+-- 		floats = "transparent",
+-- 	},
+-- })
+-- vim.cmd.colorscheme("solarized-osaka")
 
 require("mini.icons").setup()
 require("mini.icons").mock_nvim_web_devicons()

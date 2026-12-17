@@ -17,7 +17,6 @@
     "pernielsentikaer",
     "stelo",
     "vyacheslav",
-    "j3lte",
     "alexandercato",
     "ViGeng",
     "ridemountainpig",
@@ -25,7 +24,11 @@
     "clins1994",
     "alexi.build",
     "beru",
-    "raulg"
+    "raulg",
+    "0xAdriaTorralba"
+  ],
+  "pastContributors": [
+    "j3lte"
   ],
   "license": "MIT",
   "icon": "icon.png",
@@ -206,6 +209,14 @@
       "disabledByDefault": true
     }
   ],
+  "widgets": [
+    {
+      "name": "homebrew",
+      "title": "Homebrew",
+      "description": "Counts outdated formulae and casks, and running services",
+      "interval": "1h"
+    }
+  ],
   "preferences": [
     {
       "name": "customBrewPath",
@@ -240,6 +251,10 @@
         {
           "title": "kitty",
           "value": "kitty"
+        },
+        {
+          "title": "Rex",
+          "value": "rex"
         },
         {
           "title": "Terminal",
@@ -320,7 +335,7 @@
   ],
   "dependencies": {
     "@chrismessina/raycast-logger": "^1.4.0",
-    "@raycast/api": "^2.12.1",
+    "@raycast/api": "^2.16.2",
     "@raycast/utils": "^2.3.0",
     "stream-chain": "^4.2.5",
     "stream-json": "^3.9.0"

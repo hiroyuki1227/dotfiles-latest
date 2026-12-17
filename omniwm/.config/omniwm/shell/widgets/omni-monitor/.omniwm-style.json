@@ -1,0 +1,33 @@
+{
+  "capabilities" : {
+    "clipboard" : false,
+    "files" : false,
+    "network" : [
+
+    ],
+    "programs" : [
+
+    ]
+  },
+  "catalog" : "OmniNull\/omnishell-widgets\/widgets\/omni-monitor",
+  "commit" : "7b8086968b37dcda80b4a8b8ed75734ebba70b17",
+  "files" : {
+    "LICENSE" : "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "README.md" : "678eedcaeeb0fbaf906695c8120b32b57a6cb85170bbd744aaf14e143a033240",
+    "component.luau" : "9c98aca80bcb70047ee156b9e4ea9971ab78867c91553c7d2e5ddbff0baa7193",
+    "component.manifest.luau" : "279466c736c78a78821589fc4ff5dc54b92a6d64b3e485a56583f4a64223aaae",
+    "draw.luau" : "5c8fb6815b56268eefec92d79284bac97c81791bd7c18b6e5a75c239d7138641",
+    "init.luau" : "7fded6f3ed04787853018ea3300baa9681f6bfac52e60b50a2cf1802f779305a",
+    "panel.luau" : "3f8bb45a844e35e340fa235eb12ea8a1abb1746e05ca863deee7c4b62a70e4fe",
+    "settings.luau" : "0cca754265b6f7d48c1eb7dee2e538d98473e51bf39c568a2bf45b1a34b9a838"
+  },
+  "kind" : "widget",
+  "origin" : {
+    "kind" : "widget",
+    "path" : "widgets\/omni-monitor",
+    "repository" : 1494940023
+  },
+  "payload" : "bac36aa0e43bd08d5d2b01b9ec038928446bf362eff954ee328ed096e5382588",
+  "source" : "catalog:OmniNull\/omnishell-widgets\/widgets\/omni-monitor",
+  "version" : "1.0.0"
+}

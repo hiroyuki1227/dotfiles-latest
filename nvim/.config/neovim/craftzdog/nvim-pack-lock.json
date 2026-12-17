@@ -110,6 +110,10 @@
       "rev": "31e3c38ce9b29781e4422fc0322eb0a21f4e8668",
       "src": "https://github.com/folke/todo-comments.nvim"
     },
+    "tokyonight.nvim": {
+      "rev": "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+      "src": "https://github.com/folke/tokyonight.nvim"
+    },
     "treesitter-autoinstall.nvim": {
       "rev": "b60bd6b84ec9bd3ce6447e51bff6ffc6142f60b7",
       "src": "https://github.com/mks-h/treesitter-autoinstall.nvim"

@@ -1,0 +1,19 @@
+{
+  "files" : {
+    "README.md" : "8e5c83c1ea851dac2bd1e82a0d1ee93a9ea880155df47439b88385b8ce67251a",
+    "lib\/look.luau" : "70eb8a7f872ccc383904df48de7288094eede3f778970f965fd0a730a31d4fbf",
+    "shaders\/glow.metal" : "0f7ed05e989a9c68b37451c860673228dfc15503a2613f0eb10e8cec86a5ea6b",
+    "shell.luau" : "181634d41458c9291c9c486b5a9f7deca39fe9f0dbf098f8580eb64a914d412f",
+    "style.luau" : "e2a7db75bdd4e7b94d7e2bae2c7fc1f34137d1e954af5ea82de1f76b666eb257",
+    "themes\/lefty-dark.luau" : "92edf38eedc416d794a97d1e520a06a7039d164719acf700a20d76eed1177a9d",
+    "themes\/lefty.luau" : "67cf81f0f0f6766058be1bdc6ab7f7b49f9422d71b7d35f8044b8c91da809571"
+  },
+  "origin" : {
+    "kind" : "style",
+    "path" : "styles\/lefty",
+    "repository" : 1079924730
+  },
+  "payload" : "77b232fe9533de4761b87c3797566cfe5affb828557f43b4212f0ea1708727a0",
+  "source" : "github:OmniNull\/OmniWM@v0.9.5",
+  "version" : "3.0.0"
+}

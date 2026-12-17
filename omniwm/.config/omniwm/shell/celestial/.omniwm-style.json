@@ -1,0 +1,41 @@
+{
+  "files" : {
+    "README.md" : "a75244c34d9e6259ac00b15cfc08e8417e1464a81217b872ff00bc21da9386ec",
+    "assets\/bongocat.gif" : "1fba455dbbf57507f8021fa49ce7ebb1d4a6973f0f1b5a760ad60e473befddf4",
+    "fonts\/GoogleSansFlex-LICENSE.txt" : "fb755fa3280d1d215a20df2e64fe6a0f75f8208439b11671978214aae60d2997",
+    "fonts\/GoogleSansFlex.ttf" : "2510a8b7a24beb1fe8163e9a49813ccfe96b5453444b9443d42665ca4fa320c9",
+    "fonts\/MaterialSymbols-LICENSE.txt" : "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+    "fonts\/MaterialSymbolsRounded.ttf" : "ba617905346b0cf4ca4ccb092528a1c8ade05f771ff360c90e5867dbdbd32597",
+    "fonts\/OFL.txt" : "472cbe7c25441df63e9c7864b43eb3c0f4b3df950c66a76224e6cfe1eae843fb",
+    "fonts\/Rubik.ttf" : "1b3a7437ba2af80e465e773ed60c5036d1ba6ace492d89046dbcf18fb31e4e88",
+    "lib\/dash.luau" : "2be4470ba5d46867e58c673ab871ef1f6a56fd250c753307ae9cc5bf06fef20e",
+    "lib\/geometry.luau" : "c332055085f782c6eb2241e954756a145e0dabb3f3fd7df731c443b7b2f4ecf7",
+    "lib\/icons.luau" : "6d4464f828844f8eb1dfb972d0fec97b5402cc40979aa4f8709a7932f825e1d1",
+    "lib\/look.luau" : "0dfef1a1217c949ff9c0de21ff41772249a6d65d4192eb93c96d155cda92ae91",
+    "lib\/mediatab.luau" : "8368a274463e98da330ebb9154bb6fc727f065c2ab7133596259f1278e3a2689",
+    "lib\/motion.luau" : "679046b7f1644fe55c9fab907c79dcc253f69711c4aab00eaaeac9670ddb58d3",
+    "lib\/notification-style.luau" : "e6f6d20eee5bdbf9d74fb340cdb0e9c67181d9ba50168e28ae065464e1b107c3",
+    "lib\/performance.luau" : "d42f81ed3b0a7c879755665ba6b8b3fbb77929c5fc41691cc7a774e26de82093",
+    "lib\/shapes.luau" : "c892650102d9dddafb7b4ab74d0371086e70fd243b5fe403699453b873b58439",
+    "lib\/status.luau" : "fca617ae4caca65de9d9f5ae96c25b6400470b89b0240f35f15d6cbedbf237e8",
+    "lib\/surface.luau" : "893ae6c7f0c864eee6a58d9a01929c79bf64f79adad68c0c183d511dbea58ff4",
+    "lib\/tokens.luau" : "2b29f43b2cadd4256f05a84300f7839173bc8249f676c64b97eace4e7e289882",
+    "lib\/weathertab.luau" : "3c9e26f2ae74826e598a93a8abbc8be0cddc34ec5e3c2ff90c8b75228bf065d9",
+    "shaders\/visualizer.metal" : "8bbe0f1b0282012f2a8e022e3a460265db4f9f2df8948a83d2d4b5419d7e51de",
+    "shell.luau" : "7ac4b73476d36a5198b322d54d803f82171dde33a3fddf34276450ca7e9b04d1",
+    "style.luau" : "66c3d462c3ab3d97ad3f53ce0e44ba22793d4175f0eeda71b613ab03c2e14034",
+    "themes\/celestial.luau" : "a838623e502d16ec6573e68a3053de0bacccf0f87bfd52764a2b89be57b7713c",
+    "widgets\/dashboard\/init.luau" : "8cd628b81deefb5f51bf0a07b000defdd127cdb96c78ad4f404a165ee45281ff",
+    "widgets\/power\/init.luau" : "3cb8f74f539ad6099374a8a2c16fc8d57bb9c2b8c365412c19ea8ccf905b8f43",
+    "widgets\/status\/init.luau" : "246ace82e5fe9f8aa218fa02d9cc2d4cd8707e36556b0c1ace4c58e6abc16990",
+    "widgets\/status\/settings.luau" : "c743d2497f74ceaad62af3ce49f6c69e696fc90b17ff574ed524eb6a67334cda"
+  },
+  "origin" : {
+    "kind" : "style",
+    "path" : "styles\/celestial",
+    "repository" : 1079924730
+  },
+  "payload" : "5aefcd114979a958af9901c9f8a5ff038023e3de4b458385b2aa7db436869e80",
+  "source" : "github:OmniNull\/OmniWM@v0.9.5",
+  "version" : "2.1.0"
+}

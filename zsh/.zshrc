@@ -188,7 +188,7 @@ if command -v nvim &> /dev/null; then
     neovim/mozumasu
     neovim/craftzdog
     neovim/joeson
-    neovim/smnatala
+    neovim/smnatale
     neovim/neobean 
   )
 
@@ -231,4 +231,4 @@ export NVM_DIR="$HOME/.nvm"
 
 
 export PATH="/Users/hrsuda/.local/bin:$PATH"
-if [[ -r "$HOME/.local/share/deja/init.zsh" ]]; then source "$HOME/.local/share/deja/init.zsh"; else eval "$(deja init zsh)"; fi
+# if [[ -r "$HOME/.local/share/deja/init.zsh" ]]; then source "$HOME/.local/share/deja/init.zsh"; else eval "$(deja init zsh)"; fi

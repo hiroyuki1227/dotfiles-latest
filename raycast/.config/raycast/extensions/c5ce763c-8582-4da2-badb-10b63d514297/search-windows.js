@@ -1,4 +1,4 @@
-"use strict";var dt=Object.create;var T=Object.defineProperty;var ut=Object.getOwnPropertyDescriptor;var mt=Object.getOwnPropertyNames;var pt=Object.getPrototypeOf,wt=Object.prototype.hasOwnProperty;var ft=(t,e)=>{for(var o in e)T(t,o,{get:e[o],enumerable:!0})},G=(t,e,o,a)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of mt(e))!wt.call(t,n)&&n!==o&&T(t,n,{get:()=>e[n],enumerable:!(a=ut(e,n))||a.enumerable});return t};var D=(t,e,o)=>(o=t!=null?dt(pt(t)):{},G(e||!t||!t.__esModule?T(o,"default",{value:t,enumerable:!0}):o,t)),ht=t=>G(T({},"__esModule",{value:!0}),t);var Bt={};ft(Bt,{default:()=>ct});module.exports=ht(Bt);var st=require("@raycast/api"),lt=require("react");var Tt=require("@raycast/api");var U=D(require("fs"));var R=D(require("path"));var gt=require("@raycast/api"),yt=()=>{if(!process.env.HOME)throw new Error("$HOME environment variable is not set.");return R.default.join(process.env.HOME,"Library")};var H=()=>R.default.join(yt(),...$);var bt=()=>{try{let t=H(),e=U.default.readFileSync(t,"utf-8"),o=JSON.parse(e).profile.info_cache;return o?Object.keys(o)[0]:"Default"}catch{return"Default"}};var $=["Application Support","Google","Chrome","Local State"],E=bt(),O="CHROME_PROFILE_KEY";var M=`
+"use strict";var ft=Object.create;var k=Object.defineProperty;var pt=Object.getOwnPropertyDescriptor;var wt=Object.getOwnPropertyNames;var ht=Object.getPrototypeOf,gt=Object.prototype.hasOwnProperty;var yt=(t,o)=>{for(var e in o)k(t,e,{get:o[e],enumerable:!0})},U=(t,o,e,a)=>{if(o&&typeof o=="object"||typeof o=="function")for(let n of wt(o))!gt.call(t,n)&&n!==e&&k(t,n,{get:()=>o[n],enumerable:!(a=pt(o,n))||a.enumerable});return t};var M=(t,o,e)=>(e=t!=null?ft(ht(t)):{},U(o||!t||!t.__esModule?k(e,"default",{value:t,enumerable:!0}):e,t)),_t=t=>U(k({},"__esModule",{value:!0}),t);var Ut={};yt(Ut,{default:()=>ut});module.exports=_t(Ut);var dt=require("@raycast/api"),mt=require("react");var kt=require("@raycast/api");var V=M(require("fs"));var R=M(require("path"));var bt=require("@raycast/api"),Tt=()=>{if(!process.env.HOME)throw new Error("$HOME environment variable is not set.");return R.default.join(process.env.HOME,"Library")};var $=()=>R.default.join(Tt(),...j);var Et=()=>{try{let t=$(),o=V.default.readFileSync(t,"utf-8"),e=JSON.parse(o).profile.info_cache;return e?Object.keys(e)[0]:"Default"}catch{return"Default"}};var j=["Application Support","Google","Chrome","Local State"],v=Et(),I="CHROME_PROFILE_KEY";var K=`
   # \u{1F6A8}Error: Google Chrome browser is not installed
   ## This extension depends on Google Chrome browser. You must install it to continue.
 
@@ -7,15 +7,15 @@
   [Click here](https://www.google.com/chrome/) if you want to download manually.
 
   [![Google Chrome](https://www.google.com/chrome/static/images/chrome-logo-m100.svg)]()
-`;var V=`
+`;var q=`
 # \u{1F6A8}Error: Something happened while trying to run your command
 
 [![Google Chrome](https://www.google.com/chrome/static/images/chrome-logo-m100.svg)]()
-`,_="An Error Occurred",k="Google Chrome not installed";var Et=require("react/jsx-runtime");var q=require("react"),s=require("@raycast/api"),S=require("child_process");var Y=require("os"),J=require("path"),C=require("react/jsx-runtime"),_t=(()=>{try{return(0,S.execSync)("brew --prefix",{encoding:"utf8"}).trim()}catch{return(0,Y.cpus)()[0].model.includes("Apple")?"/opt/homebrew":"/usr/local"}})();function K(){return(0,J.join)(_t,"bin/brew")}function kt(t){try{return(0,S.execSync)(`${K()} install --cask ${t}`,{maxBuffer:10*1024*1024})}catch(e){let o=e;throw o&&o.code===127?(o.stderr=`Brew executable not found at ${K()}`,o):e}}function j(){let[t,e]=(0,q.useState)(!0);return(0,C.jsx)(s.Detail,{actions:(0,C.jsx)(s.ActionPanel,{children:t&&(0,C.jsx)(s.Action,{title:"Install with Homebrew",onAction:async()=>{if(!t)return;let o=new s.Toast({style:s.Toast.Style.Animated,title:"Installing..."});await o.show();try{kt("google-chrome"),await o.hide()}catch{await o.hide(),await(0,s.showToast)(s.Toast.Style.Failure,_,"An unknown error occurred while trying to install")}o.title="Installed! Please go back and try again.",o.style=s.Toast.Style.Success,await o.show(),e(!1)}})}),markdown:M})}var g=require("@raycast/api");var X=require("react/jsx-runtime");function Q(){return(0,g.showToast)(g.Toast.Style.Failure,_,"Something happened while trying to run your command"),(0,X.jsx)(g.Detail,{markdown:V})}var r=require("@raycast/api");var p=require("run-applescript"),y=require("@raycast/api");var Ct=require("@raycast/utils");var w=class t{constructor(e,o,a){this.id=e;this.title=o;this.activeTabUrl=a}id;title;activeTabUrl;static WINDOW_FIELD_SEPARATOR="";static WINDOW_RECORD_SEPARATOR="";static parse(e){let o=e.split(this.WINDOW_FIELD_SEPARATOR);return new t(+o[0],o[1],o[2]||"")}};var x=require("@raycast/utils");async function I({url:t,query:e,profileCurrent:o,profileOriginal:a,openTabInProfile:n}){await P();let c="",d=u=>`
-    set profile to quoted form of "${u}"
+`,C="An Error Occurred",x="Google Chrome not installed";var f="This tab is no longer open";var vt=require("react/jsx-runtime");var J=require("react"),s=require("@raycast/api"),L=require("child_process");var z=require("os"),Q=require("path"),P=require("react/jsx-runtime"),Ct=(()=>{try{return(0,L.execSync)("brew --prefix",{encoding:"utf8"}).trim()}catch{return(0,z.cpus)()[0].model.includes("Apple")?"/opt/homebrew":"/usr/local"}})();function Y(){return(0,Q.join)(Ct,"bin/brew")}function xt(t){try{return(0,L.execSync)(`${Y()} install --cask ${t}`,{maxBuffer:10*1024*1024})}catch(o){let e=o;throw e&&e.code===127?(e.stderr=`Brew executable not found at ${Y()}`,e):o}}function X(){let[t,o]=(0,J.useState)(!0);return(0,P.jsx)(s.Detail,{actions:(0,P.jsx)(s.ActionPanel,{children:t&&(0,P.jsx)(s.Action,{title:"Install with Homebrew",onAction:async()=>{if(!t)return;let e=new s.Toast({style:s.Toast.Style.Animated,title:"Installing..."});await e.show();try{xt("google-chrome"),await e.hide()}catch{await e.hide(),await(0,s.showToast)(s.Toast.Style.Failure,C,"An unknown error occurred while trying to install")}e.title="Installed! Please go back and try again.",e.style=s.Toast.Style.Success,await e.show(),o(!1)}})}),markdown:K})}var g=require("@raycast/api");var tt=require("react/jsx-runtime");function Z(){return(0,g.showToast)(g.Toast.Style.Failure,C,"Something happened while trying to run your command"),(0,tt.jsx)(g.Detail,{markdown:q})}var r=require("@raycast/api");var b=require("run-applescript"),y=require("@raycast/api");var Pt=require("@raycast/utils");var p=class t{constructor(o,e,a){this.id=o;this.title=e;this.activeTabUrl=a}id;title;activeTabUrl;static WINDOW_FIELD_SEPARATOR="";static WINDOW_RECORD_SEPARATOR="";static parse(o){let e=o.split(this.WINDOW_FIELD_SEPARATOR);return new t(+e[0],e[1],e[2]||"")}};var T=require("@raycast/utils");async function W({url:t,query:o,profileCurrent:e,profileOriginal:a,openTabInProfile:n}){await A();let l="",d=m=>`
+    set profile to quoted form of "${m}"
     set link to quoted form of "${t||"about:blank"}"
     do shell script "open -na 'Google Chrome' --args --profile-directory=" & profile & " " & link
-  `;switch(n){case"default":c=`
+  `;switch(n){case"default":l=`
         set winExists to false
         tell application "Google Chrome"
             repeat with win in every window
@@ -32,50 +32,61 @@
             end if
 
             tell window 1
-                set newTab to make new tab `+(t?`with properties {URL:"${t}"}`:e?'with properties {URL:"https://www.google.com/search?q='+e+'"}':"")+`
+                set newTab to make new tab `+(t?`with properties {URL:"${t}"}`:o?'with properties {URL:"https://www.google.com/search?q='+o+'"}':"")+`
             end tell
         end tell
         return true
 
-  `;break;case"profile_current":c=d(o);break;case"profile_original":c=d(a);break}try{return await(0,x.runAppleScript)(c),await(0,y.popToRoot)({clearSearchBar:!0}),!0}catch(u){return await(0,x.showFailureToast)(u),!1}}async function z(t){await(0,p.runAppleScript)(`
+  `;break;case"profile_current":l=d(e);break;case"profile_original":l=d(a);break}try{return await(0,T.runAppleScript)(l),await(0,y.popToRoot)({clearSearchBar:!0}),!0}catch(m){return await(0,T.showFailureToast)(m),!1}}function St(t){return`
+      set _w_id to missing value
+      set _t_index to 0
+      repeat with _w in windows
+        set _ids to id of every tab of _w
+        repeat with j from 1 to count of _ids
+          -- Compare with the same coercion getOpenTabs used, so integer, real and text ids all match
+          if ((item j of _ids) as inches as string) is "${t.tabId.replace(/[^0-9A-Za-z.+-]/g,"")}" then
+            set _w_id to id of _w
+            set _t_index to j
+            exit repeat
+          end if
+        end repeat
+        if _t_index > 0 then exit repeat
+      end repeat
+      if _t_index is 0 then error "${f}"
+      set _wnd to first window where id is _w_id
+  `}async function F(t,o){try{await(0,T.runAppleScript)(`
     tell application "Google Chrome"
-      activate
-      set _wnd to first window where id is ${t.windowsId}
-      set index of _wnd to 1
-      set active tab index of _wnd to ${t.tabIndex}
+      ${St(t)}
+      ${o}
     end tell
     return true
-  `)}async function Z(t){await(0,p.runAppleScript)(`
-    tell application "Google Chrome"
+  `)}catch(e){throw e instanceof Error&&e.message.includes(f)?new Error(f):e}}async function et(t){await F(t,`
       activate
-      set _wnd to first window where id is ${t.windowsId}
       set index of _wnd to 1
-      set active tab index of _wnd to ${t.tabIndex}
+      set active tab index of _wnd to _t_index
+  `)}async function ot(t){await F(t,`
+      activate
+      set index of _wnd to 1
+      set active tab index of _wnd to _t_index
       close active tab of _wnd
-    end tell
-    return true
-  `)}async function tt(t){await(0,p.runAppleScript)(`
-    tell application "Google Chrome"
+  `)}async function rt(t){await F(t,`
       activate
-      set _wnd to first window where id is ${t.windowsId}
       set index of _wnd to 1
-      set active tab index of _wnd to ${t.tabIndex}
+      set active tab index of _wnd to _t_index
       tell active tab of _wnd to reload
-    end tell
-    return true
-  `)}var P=async()=>{if(await y.LocalStorage.getItem("is-installed"))return;if(await(0,p.runAppleScript)(`
+  `)}var A=async()=>{if(await y.LocalStorage.getItem("is-installed"))return;if(await(0,b.runAppleScript)(`
 set isInstalled to false
 try
     do shell script "osascript -e 'exists application \\"Google Chrome\\"'"
     set isInstalled to true
 end try
 
-return isInstalled`)==="false")throw new Error(k);y.LocalStorage.setItem("is-installed",!0)};async function L(t){await P(),await(0,p.runAppleScript)(`
+return isInstalled`)==="false")throw new Error(x);y.LocalStorage.setItem("is-installed",!0)};async function N(t){await A(),await(0,b.runAppleScript)(`
     set link to quoted form of "${t}"
     do shell script "open -na 'Google Chrome' --args --guest " & link
-  `)}async function et(){await P();try{return(await(0,p.runAppleScript)(`
-      set _rec_sep to character id ${w.WINDOW_RECORD_SEPARATOR.charCodeAt(0)}
-      set _field_sep to character id ${w.WINDOW_FIELD_SEPARATOR.charCodeAt(0)}
+  `)}async function it(){await A();try{return(await(0,b.runAppleScript)(`
+      set _rec_sep to character id ${p.WINDOW_RECORD_SEPARATOR.charCodeAt(0)}
+      set _field_sep to character id ${p.WINDOW_FIELD_SEPARATOR.charCodeAt(0)}
       set _output to ""
       
       tell application "Google Chrome"
@@ -103,13 +114,13 @@ return isInstalled`)==="false")throw new Error(k);y.LocalStorage.setItem("is-ins
       end tell
       
       return _output
-    `)).split(w.WINDOW_RECORD_SEPARATOR).filter(e=>e.length!==0).map(e=>w.parse(e))}catch(t){throw t.message.includes(`Can't get application "Google Chrome"`)&&y.LocalStorage.removeItem("is-installed"),await P(),t}}async function ot(t){await(0,p.runAppleScript)(`
+    `)).split(p.WINDOW_RECORD_SEPARATOR).filter(o=>o.length!==0).map(o=>p.parse(o))}catch(t){throw t.message.includes(`Can't get application "Google Chrome"`)&&y.LocalStorage.removeItem("is-installed"),await A(),t}}async function nt(t){await(0,b.runAppleScript)(`
     tell application "Google Chrome"
       set _wnd to first window where id is ${t}
       set index of _wnd to 1
       activate
     end tell
     return true
-  `)}var W=require("@raycast/utils");var i=require("react/jsx-runtime"),b=class{static NewTab=xt;static TabList=At;static TabHistory=vt;static WindowList=It};function xt({query:t,url:e}){let{openTabInProfile:o}=(0,r.getPreferenceValues)(),[a]=(0,W.useCachedState)(O,E),n="Open Empty Tab";return t?n=`Search "${t}"`:e&&(n=`Open URL "${e}"`),(0,i.jsx)(r.ActionPanel,{title:"New Tab",children:(0,i.jsx)(r.Action,{onAction:()=>I({url:e,query:t,profileCurrent:a,openTabInProfile:o}),title:n})})}function At({tab:t,onTabClosed:e}){return(0,i.jsxs)(r.ActionPanel,{title:t.title,children:[(0,i.jsx)(Rt,{tab:t}),(0,i.jsx)(St,{tab:t}),(0,i.jsx)(r.Action,{title:"Open in Guest Window",icon:{source:r.Icon.Person},onAction:async()=>{try{await L(t.url),await(0,r.closeMainWindow)()}catch(o){throw o instanceof Error?new Error(o.message):o}}}),(0,i.jsx)(r.Action.CopyToClipboard,{title:"Copy URL",content:t.url}),(0,i.jsx)(r.Action.CopyToClipboard,{title:"Copy Title",content:t.title,shortcut:{modifiers:["cmd","shift"],key:"enter"}}),(0,i.jsx)(Ot,{tab:t,onTabClosed:e}),(0,i.jsx)(r.ActionPanel.Section,{children:(0,i.jsx)(r.Action.CreateQuicklink,{quicklink:{link:t.url,name:t.title,application:"Google Chrome"},shortcut:{modifiers:["cmd"],key:"s"}})})]})}function vt({title:t,url:e,profile:o,onVisit:a,onResetRanking:n}){let{openTabInProfile:c}=(0,r.getPreferenceValues)(),[d]=(0,W.useCachedState)(O,E);async function u(h){a?.().catch(m=>console.error("Failed to record bookmark visit:",m)),await I({url:e,profileOriginal:o,profileCurrent:d,openTabInProfile:h})}return(0,i.jsxs)(r.ActionPanel,{title:t,children:[(0,i.jsx)(r.Action,{onAction:()=>u(c),title:"Open"}),(0,i.jsx)(r.Action,{title:"Open in Guest Window",icon:{source:r.Icon.Person},onAction:async()=>{a?.().catch(h=>console.error("Failed to record bookmark visit:",h)),await L(e),await(0,r.closeMainWindow)()}}),(0,i.jsxs)(r.ActionPanel.Section,{title:"Open in profile",children:[(0,i.jsx)(r.Action,{onAction:()=>u("profile_current"),title:"Open in Current Profile",shortcut:r.Keyboard.Shortcut.Common.Open}),(0,i.jsx)(r.Action,{onAction:()=>u("profile_original"),title:"Open in Original Profile",shortcut:r.Keyboard.Shortcut.Common.OpenWith})]}),(0,i.jsx)(r.Action.CopyToClipboard,{title:"Copy URL",content:e,shortcut:{modifiers:["cmd"],key:"c"}}),n?(0,i.jsx)(r.ActionPanel.Section,{children:(0,i.jsx)(r.Action,{title:"Reset Ranking",icon:{source:r.Icon.ArrowCounterClockwise},onAction:n,shortcut:{modifiers:["ctrl","shift"],key:"r"}})}):null]})}function Rt(t){async function e(){try{await z(t.tab),await(0,r.closeMainWindow)()}catch(o){throw o instanceof Error?new Error("Issue with tab: '"+t.tab.sourceLine+`'
-`+o.message):o}}return(0,i.jsx)(r.ActionPanel.Item,{title:"Open Tab",icon:{source:r.Icon.Eye},onAction:e})}function Ot(t){async function e(){await Z(t.tab),await(0,r.closeMainWindow)(),t.onTabClosed?.()}return(0,i.jsx)(r.Action,{title:"Close Tab",icon:{source:r.Icon.XMarkCircle},onAction:e,shortcut:{modifiers:["cmd","shift"],key:"w"}})}function St(t){async function e(){try{await tt(t.tab),await(0,r.closeMainWindow)()}catch(o){throw o instanceof Error?new Error("Issue with tab: '"+t.tab.sourceLine+`'
-`+o.message):o}}return(0,i.jsx)(r.Action,{title:"Reload Tab",icon:{source:r.Icon.ArrowClockwise},onAction:e,shortcut:{modifiers:["cmd","shift"],key:"r"}})}function It({window:t,refreshWindowsListOnFailure:e}){return(0,i.jsx)(r.ActionPanel,{title:t.title,children:(0,i.jsx)(r.Action,{title:"Focus Window",icon:{source:r.Icon.Window},onAction:async()=>{try{await ot(t.id),await(0,r.closeMainWindow)()}catch{await(0,r.showToast)({style:r.Toast.Style.Failure,title:"Failed to focus window",message:"Window may have been closed"}),e&&e()}}})})}var rt=require("@raycast/utils"),l=require("@raycast/api");var f=require("react/jsx-runtime"),A=class{static TabList=Wt;static TabHistory=Lt;static WindowList=Nt};function it(t){let e=["javascript:","data:","about:","chrome:","file:"],o=t.toLowerCase().trim();if(e.some(a=>o.startsWith(a)))return{icon:{source:l.Icon.ExclamationMark,tintColor:l.Color.Orange},isInvalid:!0};try{return new URL(t),{icon:(0,rt.getFavicon)(t),isInvalid:!1}}catch{return{icon:{source:l.Icon.ExclamationMark,tintColor:l.Color.Orange},isInvalid:!0}}}function Lt({profile:t,entry:{url:e,title:o,id:a},type:n,onVisit:c,onResetRanking:d}){let{icon:u,isInvalid:h}=it(e);return(0,f.jsx)(l.List.Item,{id:`${t}-${n}-${a}`,title:o,subtitle:e,icon:u,accessories:h?[{text:"\u26A0\uFE0F Invalid URL - Cannot open",tooltip:"This URL uses an unsupported protocol"}]:void 0,actions:(0,f.jsx)(b.TabHistory,{title:o,url:e,profile:t,onVisit:c,onResetRanking:d})})}function Wt(t){return(0,f.jsx)(l.List.Item,{title:t.tab.title,subtitle:t.tab.urlWithoutScheme(),keywords:[t.tab.urlWithoutScheme()],actions:(0,f.jsx)(b.TabList,{tab:t.tab,onTabClosed:t.onTabClosed}),icon:t.useOriginalFavicon?t.tab.realFavicon():t.tab.googleFavicon()})}function Nt(t){let e=l.Icon.Window;if(t.window.activeTabUrl){let o=it(t.window.activeTabUrl);e=o.isInvalid?{source:l.Icon.Globe,tintColor:l.Color.SecondaryText}:o.icon}return(0,f.jsx)(l.List.Item,{title:t.window.title,icon:e,actions:(0,f.jsx)(b.WindowList,{window:t.window,refreshWindowsListOnFailure:t.refreshWindowsListOnFailure})})}var v=require("react");var nt=require("@raycast/utils"),N=require("react/jsx-runtime"),Ft=2e3;function at(t=""){let[e,o]=(0,v.useState)(),{isLoading:a,data:n,mutate:c,revalidate:d}=(0,nt.usePromise)(async()=>{let m=await et();return o(void 0),m},[],{onError(m){o(B=>B||(m.message===k?(0,N.jsx)(j,{}):(0,N.jsx)(Q,{})))}});(0,v.useEffect)(()=>{if(a)return;let m=setInterval(d,Ft);return()=>clearInterval(m)},[a,d]);let u=n||[];return{data:t?u.filter(m=>m.title.toLowerCase().includes(t.toLowerCase())):u,isLoading:a&&n===void 0,errorView:e,mutate:c}}var F=require("react/jsx-runtime");function ct(){let[t,e]=(0,lt.useState)(""),{data:o,errorView:a,isLoading:n,mutate:c}=at(t);return a??(0,F.jsx)(st.List,{isLoading:n,onSearchTextChange:e,searchBarPlaceholder:"Search chrome windows",children:o.map(d=>(0,F.jsx)(A.WindowList,{window:d,refreshWindowsListOnFailure:()=>c()},d.id))})}
+  `)}var E=require("@raycast/utils");var i=require("react/jsx-runtime"),_=class{static NewTab=Ot;static TabList=Rt;static TabHistory=It;static WindowList=Nt};function Ot({query:t,url:o}){let{openTabInProfile:e}=(0,r.getPreferenceValues)(),[a]=(0,E.useCachedState)(I,v),n="Open Empty Tab";return t?n=`Search "${t}"`:o&&(n=`Open URL "${o}"`),(0,i.jsx)(r.ActionPanel,{title:"New Tab",children:(0,i.jsx)(r.Action,{onAction:()=>W({url:o,query:t,profileCurrent:a,openTabInProfile:e}),title:n})})}function Rt({tab:t,onTabsChanged:o}){return(0,i.jsxs)(r.ActionPanel,{title:t.title,children:[(0,i.jsx)(Lt,{tab:t,onTabsChanged:o}),(0,i.jsx)(Ft,{tab:t,onTabsChanged:o}),(0,i.jsx)(r.Action,{title:"Open in Guest Window",icon:{source:r.Icon.Person},onAction:async()=>{try{await N(t.url),await(0,r.closeMainWindow)()}catch(e){throw e instanceof Error?new Error(e.message):e}}}),(0,i.jsx)(r.Action.CopyToClipboard,{title:"Copy URL",content:t.url}),(0,i.jsx)(r.Action.CopyToClipboard,{title:"Copy Title",content:t.title,shortcut:{modifiers:["cmd","shift"],key:"enter"}}),(0,i.jsx)(Wt,{tab:t,onTabsChanged:o}),(0,i.jsx)(r.ActionPanel.Section,{children:(0,i.jsx)(r.Action.CreateQuicklink,{quicklink:{link:t.url,name:t.title,application:"Google Chrome"},shortcut:{modifiers:["cmd"],key:"s"}})})]})}function It({title:t,url:o,profile:e,onVisit:a,onResetRanking:n}){let{openTabInProfile:l}=(0,r.getPreferenceValues)(),[d]=(0,E.useCachedState)(I,v);async function m(h){a?.().catch(u=>console.error("Failed to record bookmark visit:",u)),await W({url:o,profileOriginal:e,profileCurrent:d,openTabInProfile:h})}return(0,i.jsxs)(r.ActionPanel,{title:t,children:[(0,i.jsx)(r.Action,{onAction:()=>m(l),title:"Open"}),(0,i.jsx)(r.Action,{title:"Open in Guest Window",icon:{source:r.Icon.Person},onAction:async()=>{a?.().catch(h=>console.error("Failed to record bookmark visit:",h)),await N(o),await(0,r.closeMainWindow)()}}),(0,i.jsxs)(r.ActionPanel.Section,{title:"Open in profile",children:[(0,i.jsx)(r.Action,{onAction:()=>m("profile_current"),title:"Open in Current Profile",shortcut:r.Keyboard.Shortcut.Common.Open}),(0,i.jsx)(r.Action,{onAction:()=>m("profile_original"),title:"Open in Original Profile",shortcut:r.Keyboard.Shortcut.Common.OpenWith})]}),(0,i.jsx)(r.Action.CopyToClipboard,{title:"Copy URL",content:o,shortcut:{modifiers:["cmd"],key:"c"}}),n?(0,i.jsx)(r.ActionPanel.Section,{children:(0,i.jsx)(r.Action,{title:"Reset Ranking",icon:{source:r.Icon.ArrowCounterClockwise},onAction:n,shortcut:{modifiers:["ctrl","shift"],key:"r"}})}):null]})}async function G(t,o){return t instanceof Error&&t.message===f?(o?.(),await(0,E.showFailureToast)(t,{title:f}),!0):!1}function Lt(t){async function o(){try{await et(t.tab),await(0,r.closeMainWindow)()}catch(e){if(await G(e,t.onTabsChanged))return;throw e instanceof Error?new Error("Issue with tab: '"+t.tab.sourceLine+`'
+`+e.message):e}}return(0,i.jsx)(r.ActionPanel.Item,{title:"Open Tab",icon:{source:r.Icon.Eye},onAction:o})}function Wt(t){async function o(){try{await ot(t.tab)}catch(e){if(await G(e,t.onTabsChanged))return;throw e}await(0,r.closeMainWindow)(),t.onTabsChanged?.()}return(0,i.jsx)(r.Action,{title:"Close Tab",icon:{source:r.Icon.XMarkCircle},onAction:o,shortcut:{modifiers:["cmd","shift"],key:"w"}})}function Ft(t){async function o(){try{await rt(t.tab),await(0,r.closeMainWindow)()}catch(e){if(await G(e,t.onTabsChanged))return;throw e instanceof Error?new Error("Issue with tab: '"+t.tab.sourceLine+`'
+`+e.message):e}}return(0,i.jsx)(r.Action,{title:"Reload Tab",icon:{source:r.Icon.ArrowClockwise},onAction:o,shortcut:{modifiers:["cmd","shift"],key:"r"}})}function Nt({window:t,refreshWindowsListOnFailure:o}){return(0,i.jsx)(r.ActionPanel,{title:t.title,children:(0,i.jsx)(r.Action,{title:"Focus Window",icon:{source:r.Icon.Window},onAction:async()=>{try{await nt(t.id),await(0,r.closeMainWindow)()}catch{await(0,r.showToast)({style:r.Toast.Style.Failure,title:"Failed to focus window",message:"Window may have been closed"}),o&&o()}}})})}var at=require("@raycast/utils"),c=require("@raycast/api");var w=require("react/jsx-runtime"),S=class{static TabList=Dt;static TabHistory=Gt;static WindowList=Bt};function st(t){let o=["javascript:","data:","about:","chrome:","file:"],e=t.toLowerCase().trim();if(o.some(a=>e.startsWith(a)))return{icon:{source:c.Icon.ExclamationMark,tintColor:c.Color.Orange},isInvalid:!0};try{return new URL(t),{icon:(0,at.getFavicon)(t),isInvalid:!1}}catch{return{icon:{source:c.Icon.ExclamationMark,tintColor:c.Color.Orange},isInvalid:!0}}}function Gt({profile:t,entry:{url:o,title:e,id:a},type:n,onVisit:l,onResetRanking:d}){let{icon:m,isInvalid:h}=st(o);return(0,w.jsx)(c.List.Item,{id:`${t}-${n}-${a}`,title:e,subtitle:o,icon:m,accessories:h?[{text:"\u26A0\uFE0F Invalid URL - Cannot open",tooltip:"This URL uses an unsupported protocol"}]:void 0,actions:(0,w.jsx)(_.TabHistory,{title:e,url:o,profile:t,onVisit:l,onResetRanking:d})})}function Dt(t){return(0,w.jsx)(c.List.Item,{title:t.tab.title,subtitle:t.tab.urlWithoutScheme(),keywords:[t.tab.urlWithoutScheme()],actions:(0,w.jsx)(_.TabList,{tab:t.tab,onTabsChanged:t.onTabsChanged}),icon:t.useOriginalFavicon?t.tab.realFavicon():t.tab.googleFavicon()})}function Bt(t){let o=c.Icon.Window;if(t.window.activeTabUrl){let e=st(t.window.activeTabUrl);o=e.isInvalid?{source:c.Icon.Globe,tintColor:c.Color.SecondaryText}:e.icon}return(0,w.jsx)(c.List.Item,{title:t.window.title,icon:o,actions:(0,w.jsx)(_.WindowList,{window:t.window,refreshWindowsListOnFailure:t.refreshWindowsListOnFailure})})}var O=require("react");var ct=require("@raycast/utils"),D=require("react/jsx-runtime"),Ht=2e3;function lt(t=""){let[o,e]=(0,O.useState)(),{isLoading:a,data:n,mutate:l,revalidate:d}=(0,ct.usePromise)(async()=>{let u=await it();return e(void 0),u},[],{onError(u){e(H=>H||(u.message===x?(0,D.jsx)(X,{}):(0,D.jsx)(Z,{})))}});(0,O.useEffect)(()=>{if(a)return;let u=setInterval(d,Ht);return()=>clearInterval(u)},[a,d]);let m=n||[];return{data:t?m.filter(u=>u.title.toLowerCase().includes(t.toLowerCase())):m,isLoading:a&&n===void 0,errorView:o,mutate:l}}var B=require("react/jsx-runtime");function ut(){let[t,o]=(0,mt.useState)(""),{data:e,errorView:a,isLoading:n,mutate:l}=lt(t);return a??(0,B.jsx)(dt.List,{isLoading:n,onSearchTextChange:o,searchBarPlaceholder:"Search chrome windows",children:e.map(d=>(0,B.jsx)(S.WindowList,{window:d,refreshWindowsListOnFailure:()=>l()},d.id))})}
